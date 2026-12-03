@@ -389,7 +389,7 @@ function watchReceipts() {
         await ch.doc.ref.update({ status: 'reading' })      // so the app can show "קורא את הקבלה…"
         const t0 = Date.now()
         const text = await ocrReceipt(buf, DATA_DIR, log)
-        log(`קבלה נקראה (${text.length} תווים, ${Date.now() - t0}ms)`)
+        log(`קבלה נקראה (${text.length} תווים, ${Date.now() - t0}ms):\n${text.slice(0, 1500)}`)
         // the image is bulky; drop it once we have the text
         await ch.doc.ref.update({ status: 'done', text, image: FieldValue.delete(), answeredAt: FieldValue.serverTimestamp() })
       } catch (e) {
